@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Simi Chakma, ink portfolio</title>
+    <meta
+      name="claude:search"
+      content="Simi Chakma’s portfolio, written by an animated fountain pen as you scroll a dotted notebook page. Shows skills, process, projects and contact."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div>
+        <a href="#about">About</a><a href="#process">Services</a><a href="#experience">Experience</a><a href="#work">Work</a
+        ><a href="#contact">Contact</a>
+      </div>
+      <a class="b" href="#contact">Let’s talk ↗</a>
+    </nav>
+
+    <!-- Hero: intro, handwriting and buttons -->
+    <section id="hero">
+      <canvas id="draw"></canvas>
+      <div id="hi" data-w>hi, i’m simi</div>
+      <canvas id="word" role="img" aria-label="portfolio, handwritten"></canvas>
+      <p class="big">I make websites that <i>work</i> for people.</p>
+      <p class="typed" aria-label="Django developer, Laravel developer, ERP system builder">&gt; <span id="typed" aria-hidden="true">Django Developer</span><i aria-hidden="true">_</i></p>
+      <div>
+        <a class="b" href="#work">See my work</a><a class="b g" href="#contact">Let’s talk ↗</a
+        ><a class="b g" id="cv" download="Simi_Chakma_CV.pdf" href="Simi_Chakma_CV.pdf"
+          >Download CV</a
+        >
+      </div>
+      <p class="ca">draw up here, then scroll. the pen keeps going ✎</p>
+      <button id="bottle" aria-label="Dip the pen to change ink colour">
+        <svg width="70" height="70" viewBox="0 0 70 70">
+          <rect x="6" y="24" width="58" height="42" rx="9" fill="#dfe8ea" stroke="#789" />
+          <rect id="liq" x="11" y="34" width="48" height="27" rx="6" fill="#1b2560" />
+          <ellipse cx="35" cy="20" rx="18" ry="7" fill="#fff" stroke="#789" /></svg
+        ><br />dip me
+      </button>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="k">ABOUT ME</div>
+      <h2 data-w>Developer, problem solver, always learning.</h2>
+      <div class="fade">
+        <p>
+          I build reliable web software around the way your business actually works. You bring the problem, and I’ll help turn it into a simple, working solution.
+        </p>
+        <div id="skills"></div>
+      </div>
+    </section>
+
+    <!-- Experience and education -->
+    <section id="experience">
+      <div class="k">BACKGROUND</div>
+      <h2 data-w>Experience.</h2>
+      <h3>Software Development Intern</h3>
+      <p class="mu">Team Solutions Bangladesh · April 2026 – Present</p>
+      <ul>
+        <li>Develop and maintain business-focused ERP and CMS applications using Python, Django and MySQL.</li>
+        <li>Work on HR &amp; payroll, diagnosis, hotel, pharmacy and bank transaction modules.</li>
+        <li>Build AJAX features, fix application issues and collaborate with the development team.</li>
+      </ul>
+    </section>
+
+    <!-- Services (cards are filled by script.js) -->
+    <section id="process">
+      <div class="k">SERVICES</div>
+      <h2 data-w>What I can build for you.</h2>
+      <div id="steps"></div>
+    </section>
+
+    <!-- Selected work (projects are filled by script.js) -->
+    <section id="work">
+      <div class="k">SELECTED WORK</div>
+      <h2 data-w>Things I’ve made.</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="k">CONTACT</div>
+      <h2 data-w>Let’s make something useful together.</h2>
+      <p>
+        <a class="b" id="say" href="mailto:simichakma139@gmail.com?subject=Hi%20Simi%20%F0%9F%91%8B"
+          >say hi to Simi ↗</a
+        >
+      </p>
+      <p class="ca">
+        <a href="https://github.com/simichakma" target="_blank">GitHub</a> &nbsp;
+        <a href="https://linkedin.com/in/simi-chakma" target="_blank">LinkedIn</a
+        ><br />simichakma139@gmail.com
+      </p>
+    </section>
+
+    <!-- Project details popup -->
+    <dialog id="info">
+      <h3></h3>
+      <p></p>
+      <p class="mu"></p>
+      <a class="b" id="github" target="_blank">View on GitHub</a>
+      <a class="b" id="live" target="_blank">Live demo ↗</a>
+      <form method="dialog" style="display: inline"><button class="b g">Close</button></form>
+    </dialog>
+
+    <!-- Footer -->
+    <footer>
+      <span>© 2026 Simi Chakma · Software Developer · All rights reserved</span
+      ><span>scroll back up, the pen rewinds ↑</span>
+    </footer>
+
+    <!-- Ink line and fountain pen layers -->
+    <svg id="ink" aria-hidden="true"></svg>
+    <div id="top" aria-hidden="true">
+      <svg id="pen" viewBox="0 0 44 300">
+        <rect x="10" y="0" width="24" height="185" rx="12" fill="#17234f" />
+        <rect x="17" y="8" width="4" height="170" fill="#fff4" />
+        <rect x="28" y="20" width="5" height="100" rx="2" fill="#d6ac52" />
+        <rect x="9" y="182" width="26" height="10" fill="#d6ac52" />
+        <path d="M12 192H32L29 240H15Z" fill="#10193a" />
+        <path d="M15 240H29Q34 265 22 300Q10 265 15 240Z" fill="#c9cdd3" stroke="#667" />
+        <path d="M22 268V298" stroke="#333" />
+        <circle cx="22" cy="266" r="3" fill="#333" />
+      </svg>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
